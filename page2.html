@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b1a">
+<title>T-Shirt Poll | Choose Your Size</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050b1a;--white:#f6f7ff;--muted:#9ba9c8;--cyan:#23e6f2;--violet:#a34dff;--line:rgba(137,158,218,.32);--panel:rgba(10,19,42,.78)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--white);font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 8% 42%,rgba(0,169,255,.16),transparent 32%),radial-gradient(ellipse at 92% 40%,rgba(119,48,255,.18),transparent 34%),radial-gradient(ellipse at 50% 0%,rgba(21,76,157,.2),transparent 42%),linear-gradient(135deg,#050817,#08142d 52%,#09091e);isolation:isolate;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;width:58vw;height:220px;pointer-events:none;filter:blur(25px);opacity:.75}
+body:before{top:-160px;left:-8%;transform:rotate(-8deg);background:linear-gradient(100deg,transparent,rgba(127,42,255,.7),rgba(0,211,255,.58),transparent)}
+body:after{bottom:-170px;right:-8%;transform:rotate(-8deg);background:linear-gradient(100deg,transparent,rgba(0,198,255,.55),rgba(136,48,255,.65),transparent)}
+.site-header{width:min(1180px,calc(100% - 44px));margin:0 auto;padding:23px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font:800 1.12rem "Barlow Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#f8f8ff;text-decoration:none}
+.brand:before{content:"◆";color:#35e6f2;margin-right:10px;font-size:.9em}
+.roll-badge{padding:9px 14px;border:1px solid rgba(179,195,235,.34);background:rgba(12,22,48,.6);color:#dce6ff;border-radius:5px;font:700 .83rem "Barlow Condensed",sans-serif;letter-spacing:.12em}
+main{width:min(1180px,calc(100% - 36px));margin:28px auto 0;text-align:center}
+.hero-title{max-width:980px;margin:0 auto;color:#f8f8ff;font:900 clamp(2.35rem,5.6vw,4.65rem)/.98 "Barlow Condensed",sans-serif;letter-spacing:.015em;text-transform:uppercase;text-wrap:balance}
+.hero-title .accent{color:#42e8d8;text-shadow:0 0 22px rgba(35,230,242,.2)}
+.subtitle{margin:18px auto 0;color:#aebbd7;font:600 .82rem "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.section{margin:54px auto 0}
+.section-heading{margin:0 0 23px;font:800 1.65rem "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.section-heading:after{content:"";display:block;width:90px;height:3px;margin:12px auto 0;border-radius:9px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.gender-options{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.gender-option{position:relative;min-width:170px;cursor:pointer}
+.gender-option input{position:absolute;opacity:0;pointer-events:none}
+.gender-card{display:block;padding:17px 28px;border:1px solid var(--line);border-radius:9px;background:rgba(14,25,53,.75);font:800 1.25rem "Barlow Condensed",sans-serif;letter-spacing:.13em;transition:.2s}
+.gender-option input:checked+.gender-card{border-color:var(--cyan);background:linear-gradient(120deg,rgba(35,230,242,.16),rgba(163,77,255,.17));box-shadow:0 0 0 2px rgba(35,230,242,.12),0 0 25px rgba(35,230,242,.12);color:#fff}
+.gender-card:hover{border-color:rgba(35,230,242,.7)}
+.size-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;max-width:1000px;margin:0 auto}
+.size-option{position:relative;min-width:0;cursor:pointer;text-align:center}
+.size-option input{position:absolute;opacity:0;inset:0;pointer-events:none}
+.size-card{height:100%;min-height:245px;padding:16px 12px 15px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(155deg,rgba(17,30,63,.88),rgba(7,14,32,.88));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.size-option:hover .size-card{transform:translateY(-4px);border-color:rgba(35,230,242,.7);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.size-option input:checked+.size-card{border:2px solid var(--cyan);padding:15px 11px 14px;background:linear-gradient(150deg,rgba(20,76,100,.65),rgba(49,24,89,.72));box-shadow:0 0 0 3px rgba(35,230,242,.1),0 0 28px rgba(35,230,242,.18)}
+.shirt-art{width:100%;height:135px;display:grid;place-items:center}
+.shirt-art svg{height:128px;max-width:100%;filter:drop-shadow(0 12px 13px rgba(0,0,0,.38))}
+.size-name{font:900 1.6rem "Barlow Condensed",sans-serif;letter-spacing:.1em}
+.size-desc{font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.none-card{min-height:245px}
+.none-symbol{width:100px;height:125px;border:2px dashed rgba(163,77,255,.6);border-radius:12px;display:grid;place-items:center;color:#d8baff;font:900 2.2rem "Barlow Condensed",sans-serif}
+.custom-wrap{max-width:490px;margin:24px auto 0;padding:20px;border:1px solid rgba(163,77,255,.55);border-radius:10px;background:rgba(35,20,65,.35);text-align:left}
+.custom-wrap[hidden]{display:none}
+.custom-wrap label{display:block;margin-bottom:10px;font:800 1rem "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.custom-wrap input{width:100%;padding:14px 15px;border:1px solid rgba(163,77,255,.65);border-radius:7px;background:rgba(5,11,26,.8);color:#fff;font:600 1rem "DM Sans",sans-serif;outline:none}
+.custom-wrap input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(35,230,242,.12)}
+.hint{margin:8px 0 0;color:var(--muted);font-size:.76rem}
+.cast-button{margin:30px auto 0;padding:16px 43px;min-width:220px;border:0;border-radius:9px;background:linear-gradient(105deg,#13cfe8,#3478ff 48%,#982cff);color:#fff;font:900 1.5rem "Barlow Condensed",sans-serif;letter-spacing:.12em;cursor:pointer;box-shadow:0 10px 28px rgba(48,107,255,.25);transition:.2s}
+.cast-button:hover{transform:translateY(-3px);filter:brightness(1.1);box-shadow:0 14px 34px rgba(48,107,255,.38)}
+.message{min-height:25px;margin:13px auto 0;color:#ffb7c5;font-size:.9rem}
+.divider{width:min(860px,90%);height:1px;margin:62px auto 42px;background:linear-gradient(90deg,transparent,rgba(150,165,205,.3),transparent)}
+.count-label{margin:0;color:#d9e2f8;font:700 1rem "Barlow Condensed",sans-serif;letter-spacing:.28em;text-transform:uppercase}
+.event-date{margin:8px 0 24px;color:#9eacc9;font:600 .8rem "Barlow Condensed",sans-serif;letter-spacing:.15em}
+.countdown{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.time-box{width:145px;min-height:116px;border:1px solid rgba(214,224,250,.58);background:rgba(7,15,34,.48);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.time-value{font:900 3.2rem/.95 "Barlow Condensed",sans-serif}
+.time-unit{margin-top:9px;color:#aebbd7;font:600 .72rem "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.organiser{margin:35px 0 0;color:#cbd5e8;font:700 .9rem "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.organiser strong{color:var(--cyan)}
+footer{margin-top:68px;padding:20px 15px 25px;border-top:1px solid rgba(120,145,205,.2);color:#aab6d0;text-align:center;font:600 .72rem "Barlow Condensed",sans-serif;letter-spacing:.25em;text-transform:uppercase}
+.modal-backdrop{position:fixed;inset:0;z-index:5;background:rgba(1,5,16,.78);display:grid;place-items:center;padding:20px}
+.modal-backdrop[hidden]{display:none}
+.modal{width:min(430px,100%);padding:28px;border:1px solid rgba(35,230,242,.5);border-radius:14px;background:#0b1732;box-shadow:0 20px 70px rgba(0,0,0,.55);text-align:center}
+.modal h3{margin:0 0 10px;font:900 1.7rem "Barlow Condensed",sans-serif;letter-spacing:.12em}
+.modal p{color:#b8c5df;line-height:1.6}
+.modal-actions{display:flex;justify-content:center;gap:12px;margin-top:22px}
+.modal-actions button{padding:11px 20px;border-radius:7px;border:1px solid var(--line);cursor:pointer;font-weight:800}
+.confirm{background:linear-gradient(100deg,#13cfe8,#843cff);color:white;border:0!important}
+.cancel{background:transparent;color:#dce6ff}
+@media(max-width:850px){.size-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.size-card{min-height:225px}}
+@media(max-width:560px){.site-header{width:calc(100% - 28px);padding:17px 0}.brand{font-size:1rem}.roll-badge{font-size:.73rem;padding:8px 9px}main{margin-top:22px;width:calc(100% - 26px)}.section{margin-top:42px}.size-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.size-card{min-height:205px;padding:12px 8px}.shirt-art{height:112px}.shirt-art svg{height:108px}.size-name{font-size:1.4rem}.time-box{width:calc(50% - 8px);min-height:100px}.time-value{font-size:2.7rem}.divider{margin:48px auto 32px}.organiser{font-size:.78rem;letter-spacing:.14em}footer{margin-top:52px;font-size:.65rem;letter-spacing:.14em}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="page1.html">T-Shirt Poll</a>
+  <div class="roll-badge" id="rollBadge">ROLL NUMBER</div>
+</header>
+
+<main>
+  <h1 class="hero-title">FEST KI EY SIZE T-SHIRT<br><span class="accent">KAVALO VOTE CHEYANDI</span></h1>
+  <p class="subtitle">T-SHIRT • CAST VOTE • ONE VOTE PER ROLL NUMBER</p>
+
+  <form id="voteForm" novalidate>
+    <section class="section" aria-labelledby="genderHeading">
+      <h2 class="section-heading" id="genderHeading">Gender</h2>
+      <div class="gender-options">
+        <label class="gender-option">
+          <input type="radio" name="gender" value="Male" required>
+          <span class="gender-card">MALE</span>
+        </label>
+        <label class="gender-option">
+          <input type="radio" name="gender" value="Female" required>
+          <span class="gender-card">FEMALE</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sizesHeading">
+      <h2 class="section-heading" id="sizesHeading">T-Shirts Sizes</h2>
+      <div class="size-grid" id="sizeGrid">
+        <label class="size-option">
+          <input type="radio" name="size" value="XS" required>
+          <span class="size-card"><span class="shirt-art"></span><span class="size-name">XS</span><span class="size-desc">Extra Small</span></span>
+        </label>
+        <label class="size-option">
+          <input type="radio" name="size" value="S">
+          <span class="size-card"><span class="shirt-art"></span><span class="size-name">S</span><span class="size-desc">Small</span></span>
+        </label>
+        <label class="size-option">
+          <input type="radio" name="size" value="M">
+          <span class="size-card"><span class="shirt-art"></span><span class="size-name">M</span><span class="size-desc">Medium</span></span>
+        </label>
+        <label class="size-option">
+          <input type="radio" name="size" value="L">
+          <span class="size-card"><span class="shirt-art"></span><span class="size-name">L</span><span class="size-desc">Large</span></span>
+        </label>
+        <label class="size-option">
+          <input type="radio" name="size" value="XL">
+          <span class="size-card"><span class="shirt-art"></span><span class="size-name">XL</span><span class="size-desc">Extra Large</span></span>
+        </label>
+        <label class="size-option">
+          <input type="radio" name="size" value="XXL">
+          <span class="size-card"><span class="shirt-art"></span><span class="size-name">XXL</span><span class="size-desc">Double Extra Large</span></span>
+        </label>
+        <label class="size-option">
+          <input type="radio" name="size" value="NONE">
+          <span class="size-card none-card"><span class="none-symbol">?</span><span class="size-name">NONE</span><span class="size-desc">Enter a custom size</span></span>
+        </label>
+      </div>
+
+      <div class="custom-wrap" id="customWrap" hidden>
+        <label for="customSize">Enter your required T-shirt size</label>
+        <input id="customSize" name="customSize" type="text" minlength="1" maxlength="4"
+               autocomplete="off" placeholder="Your size (1–4 characters)">
+        <p class="hint">This is required only when you select NONE. Maximum 4 characters.</p>
+      </div>
+    </section>
+
+    <button class="cast-button" type="submit">CAST VOTE&nbsp; →</button>
+    <p class="message" id="formMessage" role="status" aria-live="polite"></p>
+  </form>
+
+  <div class="divider"></div>
+  <section aria-label="Event countdown">
+    <p class="count-label">Fest Is On</p>
+    <p class="event-date">27 JANUARY 2027 • JNTUHCEM</p>
+    <div class="countdown">
+      <div class="time-box"><span class="time-value" id="days">00</span><span class="time-unit">Days</span></div>
+      <div class="time-box"><span class="time-value" id="hours">00</span><span class="time-unit">Hours</span></div>
+      <div class="time-box"><span class="time-value" id="minutes">00</span><span class="time-unit">Minutes</span></div>
+      <div class="time-box"><span class="time-value" id="seconds">00</span><span class="time-unit">Seconds</span></div>
+    </div>
+  </section>
+
+  <p class="organiser">Organized by <strong>Mining</strong> Branch</p>
+</main>
+
+<footer>T-Shirt Poll&nbsp; • &nbsp;One Vote&nbsp; • &nbsp;Valid Information</footer>
+
+<div class="modal-backdrop" id="confirmBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">CONFIRM YOUR VOTE</h3>
+    <p id="confirmSummary"></p>
+    <p>Once submitted, your selection should be treated as final.</p>
+    <div class="modal-actions">
+      <button class="cancel" type="button" id="cancelVote">GO BACK</button>
+      <button class="confirm" type="button" id="confirmVote">CONFIRM VOTE</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Read the roll number saved by Page 1. Do not allow Page 2 to proceed without it.
+const rollNumber = sessionStorage.getItem("tshirtPollRollNumber");
+const rollBadge = document.getElementById("rollBadge");
+if (!rollNumber) {
+  rollBadge.textContent = "ROLL NUMBER REQUIRED";
+  document.getElementById("formMessage").textContent =
+    "Please enter your roll number on Page 1 before selecting a size.";
+  document.querySelectorAll("#voteForm input, #voteForm button").forEach(el => el.disabled = true);
+} else {
+  rollBadge.textContent = rollNumber;
+}
+
+// Create crisp, inline SVG T-shirt previews without relying on external image files.
+const shirtSvg = (shade, trim) => `
+<svg viewBox="0 0 180 150" role="img" aria-label="T-shirt preview">
+ <defs>
+  <linearGradient id="fabric${shade.replace('#','')}" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="${shade}" />
+   <stop offset="1" stop-color="#111a32" />
+  </linearGradient>
+ </defs>
+ <path d="M57 20 L75 10 Q90 22 105 10 L123 20 L164 48 L145 75 L126 64 L126 139 Q90 147 54 139 L54 64 L35 75 L16 48 Z"
+       fill="url(#fabric${shade.replace('#','')})" stroke="${trim}" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M75 11 Q90 43 105 11" fill="none" stroke="${trim}" stroke-width="3"/>
+ <path d="M54 64 L54 139 M126 64 L126 139" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+ <path d="M83 70 L97 70 L97 91 L83 91 Z" fill="none" stroke="${trim}" stroke-width="1.6" opacity=".85"/>
+</svg>`;
+const shirtColors = [
+  ["#e7eaf2","#8ea3ca"],["#20b9c9","#9af5ff"],["#6e79d8","#c8caff"],
+  ["#26354f","#92a7d5"],["#8c55c9","#e0b9ff"],["#20232d","#a9b5d0"]
+];
+document.querySelectorAll(".size-option .shirt-art").forEach((node,i) => {
+  node.innerHTML = shirtSvg(...shirtColors[i]);
+});
+
+const customWrap = document.getElementById("customWrap");
+const customInput = document.getElementById("customSize");
+const message = document.getElementById("formMessage");
+document.querySelectorAll('input[name="size"]').forEach(radio => {
+  radio.addEventListener("change", () => {
+    const isNone = radio.value === "NONE" && radio.checked;
+    customWrap.hidden = !isNone;
+    customInput.required = isNone;
+    message.textContent = "";
+    if (isNone) customInput.focus();
+  });
+});
+
+const form = document.getElementById("voteForm");
+const backdrop = document.getElementById("confirmBackdrop");
+const summary = document.getElementById("confirmSummary");
+let pendingVote = null;
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!rollNumber) return;
+  const gender = form.querySelector('input[name="gender"]:checked');
+  const size = form.querySelector('input[name="size"]:checked');
+  if (!gender) { message.textContent = "Please select your gender."; return; }
+  if (!size) { message.textContent = "Please select one T-shirt size, including NONE if needed."; return; }
+  const custom = customInput.value.trim();
+  if (size.value === "NONE" && (custom.length < 1 || custom.length > 4)) {
+    message.textContent = "Enter your custom size using 1 to 4 characters.";
+    customInput.focus();
+    return;
+  }
+  pendingVote = {
+    rollNumber,
+    gender: gender.value,
+    size: size.value,
+    customSize: size.value === "NONE" ? custom : ""
+  };
+  summary.textContent = `Roll number: ${rollNumber} • Gender: ${gender.value} • Size: ${size.value === "NONE" ? "Custom (" + custom + ")" : size.value}`;
+  backdrop.hidden = false;
+});
+
+document.getElementById("cancelVote").addEventListener("click", () => {
+  backdrop.hidden = true;
+});
+document.getElementById("confirmVote").addEventListener("click", () => {
+  if (!pendingVote) return;
+  // Front-end demonstration: retain the vote in this browser only.
+  // A real one-vote-per-roll-number system requires a server/database check.
+  const existing = JSON.parse(localStorage.getItem("tshirtPollVotes") || "{}");
+  if (existing[pendingVote.rollNumber]) {
+    backdrop.hidden = true;
+    message.textContent = "A vote has already been recorded for this roll number on this browser.";
+    return;
+  }
+  existing[pendingVote.rollNumber] = pendingVote;
+  localStorage.setItem("tshirtPollVotes", JSON.stringify(existing));
+  backdrop.hidden = true;
+  localStorage.setItem("tshirtPollCurrentVote", JSON.stringify(pendingVote));
+  form.querySelectorAll("input,button").forEach(el => el.disabled = true);
+  message.style.color = "#62f3d1";
+  message.textContent = "Vote casted. Opening confirmation…";
+  pendingVote = null;
+  setTimeout(() => window.location.href = "page3.html", 650);
+});
+
+// Countdown to midnight at the start of 27 January 2027, India time.
+const target = new Date("2027-01-27T00:00:00+05:30").getTime();
+function updateCountdown(){
+  let remaining = Math.max(0, target - Date.now());
+  const d = Math.floor(remaining / 86400000); remaining %= 86400000;
+  const h = Math.floor(remaining / 3600000); remaining %= 3600000;
+  const m = Math.floor(remaining / 60000); remaining %= 60000;
+  const s = Math.floor(remaining / 1000);
+  document.getElementById("days").textContent = String(d).padStart(2,"0");
+  document.getElementById("hours").textContent = String(h).padStart(2,"0");
+  document.getElementById("minutes").textContent = String(m).padStart(2,"0");
+  document.getElementById("seconds").textContent = String(s).padStart(2,"0");
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+</body>
+</html>
